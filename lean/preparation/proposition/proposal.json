@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $k$ and $j$, define the set of positive exception offsets by\n$$\nE_{k,j} = \\left\\{s\\in\\mathbb{Z}_{>0}\\;\\middle|\\; j+s\\text{ cannot be written as }\\sum_{i=1}^{j}a_i^k\\text{ with }a_1,\\ldots,a_j\\in\\mathbb{Z}_{>0}\\right\\}.\n$$",
+      "id": "exception-offsets",
+      "lean_fragment": "  let offsets (k j : ℕ) : Set ℕ :=\n    {s : ℕ | 0 < s ∧\n      ¬ (∃ bases : Fin j → ℕ, (∀ i, 0 < bases i) ∧\n        j + s = Finset.sum Finset.univ (fun i => bases i ^ k))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_k$ be the eventual value of the descending sequence of these sets, equivalently $B_k=\\bigcap_{j\\ge 1}E_{k,j}$. Define the first stabilization length by",
+      "id": "stable-offsets",
+      "lean_fragment": "  let stableOffsets (k : ℕ) : Set ℕ :=\n    {s : ℕ | ∀ j : ℕ, 0 < j → s ∈ offsets k j}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_k$ be the eventual value of the descending sequence of these sets, equivalently $B_k=\\bigcap_{j\\ge 1}E_{k,j}$. Define the first stabilization length by\n$$\ng(1,k)=\\min\\left\\{j\\ge 1\\;\\middle|\\; E_{k,j}=B_k\\right\\}.\n$$",
+      "id": "least-stabilization-length",
+      "lean_fragment": "  ∃ firstStable : ℕ → ℕ,\n    (∀ k : ℕ, 0 < k →\n      IsLeast {j : ℕ | 0 < j ∧ offsets k j = stableOffsets k} (firstStable k)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every integer $k\\ge 1$,\n$$g(1,k)<g(1,k+1).$$",
+      "id": "strict-increase",
+      "lean_fragment": "    (∀ k : ℕ, 0 < k → firstStable k < firstStable (k + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fa3eeb7fa7b1b2e690cab48f74cdf649fa3b256c",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture says that the least stabilization length for sums of exactly a prescribed number of positive powers strictly increases at every successive positive integer exponent.",
+      "credit": "Brennan Benfield and Oliver Lippard posed the conjecture in section ten, subsection four of the March 2025 arXiv version. They credit A. A. Zenkin with defining the sequence of least stabilization lengths.",
+      "motivation": "At a fixed exponent, adding a summand of one preserves every represented offset. The first stabilization length marks when the remaining positive exception offsets become permanent.",
+      "statement": "For positive integers $k$ and $j$, define the set of positive exception offsets by\n$$\nE_{k,j} = \\left\\{s\\in\\mathbb{Z}_{>0}\\;\\middle|\\; j+s\\text{ cannot be written as }\\sum_{i=1}^{j}a_i^k\\text{ with }a_1,\\ldots,a_j\\in\\mathbb{Z}_{>0}\\right\\}.\n$$\nLet $B_k$ be the eventual value of the descending sequence of these sets, equivalently $B_k=\\bigcap_{j\\ge 1}E_{k,j}$. Define the first stabilization length by\n$$\ng(1,k)=\\min\\left\\{j\\ge 1\\;\\middle|\\; E_{k,j}=B_k\\right\\}.\n$$\nThe conjecture asserts that for every integer $k\\ge 1$,\n$$g(1,k)<g(1,k+1).$$",
+      "title": "Strict growth of the first stabilization length for positive power sums"
+    },
+    "zh": {
+      "contribution": "猜想断言，用恰好指定项数的正整数幂和定义的最早稳定项数，在指数每增加一时都严格增加，覆盖所有正整数指数。",
+      "credit": "Brennan Benfield 与 Oliver Lippard 在 2025 年 3 月的 arXiv 第二版第十节第四小节提出该猜想，并将最早稳定项数序列的定义归功于 A. A. Zenkin。",
+      "motivation": "对固定指数，添上一项一的幂可保留已能表示的偏移。最早稳定项数指正例外偏移集合开始保持不变时的项数。",
+      "statement": "对正整数 $k$ 和 $j$，定义正例外偏移集合\n$$\nE_{k,j}=\\left\\{s\\in\\mathbb{Z}_{>0}\\;\\middle|\\; \\nexists\\,a_1,\\ldots,a_j\\in\\mathbb{Z}_{>0}\\text{ 使得 }j+s=\\sum_{i=1}^{j}a_i^k\\right\\}.\n$$\n令 $B_k$ 为这一递减集合列的最终稳定值，等价地，$B_k=\\bigcap_{j\\ge 1}E_{k,j}$。定义最早稳定项数\n$$\ng(1,k)=\\min\\left\\{j\\ge 1\\;\\middle|\\; E_{k,j}=B_k\\right\\}.\n$$\n猜想断言，对每个整数 $k\\ge 1$，都有\n$$g(1,k)<g(1,k+1).$$",
+      "title": "正整数幂和的最早稳定项数严格递增"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-054806-7F10-PositivePowerSumStabilizationLengthStrictlyIncreases",
+  "review_scope": {
+    "boundary_cases": "At exponent one, one summand represents every integer above length one. At zero offset the original sum is the length itself and is represented by all ones. Length zero and exponent zero lie outside the source domain.",
+    "correspondence": {
+      "conclusion": "A least stabilization length exists for each positive exponent and is strictly smaller than the least stabilization length at the next exponent.",
+      "correspondence": "Finite indexing represents exact length, universal membership represents the intersection and the least element predicate includes attainment. The final strict inequality compares successive exponents.",
+      "definitions": "Sections one and ten identify positive exception offsets, their eventually constant set and the least positive length for which the residual set is empty.",
+      "hypotheses": "Exponents, lengths, offsets and bases are positive integers. Representations use exactly the specified number of bases, with repetition allowed.",
+      "reviewer": "site-review-Kta2a43sl1CnJpGhq8B_w07qd0B8hN1STpBfsEhh0NU",
+      "scope": "This review covers the general strict increase conjecture on page thirteen. Question ten dot nineteen on that page asks for an explicit formula or an asymptotic.",
+      "source_statement": "Conjecture ten dot eighteen in section ten, subsection four of the fixed preprint states strict increase of the first stabilization lengths, with the sequence indexed from exponent one."
+    },
+    "dependencies": "The Lean target imports Mathlib. Source section one credits Zenkin for fixed length finiteness, and section ten, subsection two records the descending chain of shifted exception sets.",
+    "domains": "All arithmetic is over natural numbers and positivity restricts the exponents, lengths, exception offsets and bases. Every positive integer above a given length has a unique positive offset from it.",
+    "nonvacuity": "A power of one pads any representation to the next length. Zenkin’s fixed length finiteness theorem yields a finite stage for exponents at least two, and a descending chain of subsets of that finite set stabilizes. A least positive index then exists.",
+    "preparer": "site-publication-fa3eeb7fa7b1b2e690cab48f74cdf649fa3b256c",
+    "reviewer": "site-review-Kta2a43sl1CnJpGhq8B_w07qd0B8hN1STpBfsEhh0NU",
+    "source_sha256": "9983c7158dd00bedb2bfa814edd212bfaf407764e9432c8dd04af0b0a76fbc0f",
+    "target_digest": "3533359d9abac762247d521898ae47cd1a08501b5589e01989197b7f8a545801"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Brennan Benfield",
+      "Oliver Lippard"
+    ],
+    "locator": "Section Ten, subsection Four, page thirteen, Conjecture Ten dot Eighteen",
+    "path": "README.md",
+    "prior_credit": "Brennan Benfield and Oliver Lippard state the conjecture and credit A. A. Zenkin with defining the sequence of first stabilization lengths for exact sums of positive powers.",
+    "revision": "fa3eeb7fa7b1b2e690cab48f74cdf649fa3b256c",
+    "sha256": "9983c7158dd00bedb2bfa814edd212bfaf407764e9432c8dd04af0b0a76fbc0f"
+  },
+  "source_digest": "9983c7158dd00bedb2bfa814edd212bfaf407764e9432c8dd04af0b0a76fbc0f",
+  "sources": {
+    "README.md": {
+      "sha256": "9983c7158dd00bedb2bfa814edd212bfaf407764e9432c8dd04af0b0a76fbc0f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let offsets (k j : ℕ) : Set ℕ :=\n    {s : ℕ | 0 < s ∧\n      ¬ (∃ bases : Fin j → ℕ, (∀ i, 0 < bases i) ∧\n        j + s = Finset.sum Finset.univ (fun i => bases i ^ k))}\n  let stableOffsets (k : ℕ) : Set ℕ :=\n    {s : ℕ | ∀ j : ℕ, 0 < j → s ∈ offsets k j}\n  ∃ firstStable : ℕ → ℕ,\n    (∀ k : ℕ, 0 < k →\n      IsLeast {j : ℕ | 0 < j ∧ offsets k j = stableOffsets k} (firstStable k)) ∧\n    (∀ k : ℕ, 0 < k → firstStable k < firstStable (k + 1))\n",
+    "state": "preparing",
+    "target_digest": "3533359d9abac762247d521898ae47cd1a08501b5589e01989197b7f8a545801"
+  },
+  "target_id": "proposition"
+}
