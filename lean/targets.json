@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-054806-7F10-PositivePowerSumStabilizationLengthStrictlyIncreases",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $k$ and $j$, define the set of positive exception offsets by\n$$\nE_{k,j} = \\left\\{s\\in\\mathbb{Z}_{>0}\\;\\middle|\\; j+s\\text{ cannot be written as }\\sum_{i=1}^{j}a_i^k\\text{ with }a_1,\\ldots,a_j\\in\\mathbb{Z}_{>0}\\right\\}.\n$$\nLet $B_k$ be the eventual value of the descending sequence of these sets, equivalently $B_k=\\bigcap_{j\\ge 1}E_{k,j}$. Define the first stabilization length by\n$$\ng(1,k)=\\min\\left\\{j\\ge 1\\;\\middle|\\; E_{k,j}=B_k\\right\\}.\n$$\nThe conjecture asserts that for every integer $k\\ge 1$,\n$$g(1,k)<g(1,k+1).$$",
+          "title": "Strict growth of the first stabilization length for positive power sums",
+          "value": "The conjecture compares the least lengths at which the positive exception offsets stabilize for each pair of consecutive exponents in the generalized Waring problem."
+        },
+        "zh": {
+          "statement": "对正整数 $k$ 和 $j$，定义正例外偏移集合\n$$\nE_{k,j}=\\left\\{s\\in\\mathbb{Z}_{>0}\\;\\middle|\\; \\nexists\\,a_1,\\ldots,a_j\\in\\mathbb{Z}_{>0}\\text{ 使得 }j+s=\\sum_{i=1}^{j}a_i^k\\right\\}.\n$$\n令 $B_k$ 为这一递减集合列的最终稳定值，等价地，$B_k=\\bigcap_{j\\ge 1}E_{k,j}$。定义最早稳定项数\n$$\ng(1,k)=\\min\\left\\{j\\ge 1\\;\\middle|\\; E_{k,j}=B_k\\right\\}.\n$$\n猜想断言，对每个整数 $k\\ge 1$，都有\n$$g(1,k)<g(1,k+1).$$",
+          "title": "正整数幂和的最早稳定项数严格递增",
+          "value": "该猜想比较广义华林问题中每一对相邻指数对应的最早稳定项数，即正例外偏移集合首次达到稳定值所需的项数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Brennan Benfield",
+          "Oliver Lippard"
+        ],
+        "locator": "Section Ten, subsection Four, page thirteen, Conjecture Ten dot Eighteen",
+        "path": "README.md",
+        "prior_credit": "Brennan Benfield and Oliver Lippard state the conjecture and credit A. A. Zenkin with defining the sequence of first stabilization lengths for exact sums of positive powers.",
+        "revision": "fa3eeb7fa7b1b2e690cab48f74cdf649fa3b256c",
+        "sha256": "9983c7158dd00bedb2bfa814edd212bfaf407764e9432c8dd04af0b0a76fbc0f"
+      },
+      "state": "preparing",
+      "target_digest": "3533359d9abac762247d521898ae47cd1a08501b5589e01989197b7f8a545801"
+    }
+  }
 }
