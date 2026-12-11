@@ -24,6 +24,30 @@
           "value": "该猜想比较广义华林问题中每一对相邻指数对应的最早稳定项数，即正例外偏移集合首次达到稳定值所需的项数。"
         }
       },
+      "review": {
+        "boundary_cases": "At exponent one, one summand represents every integer above length one. At zero offset the original sum is the length itself and is represented by all ones. Length zero and exponent zero lie outside the source domain.",
+        "correspondence": {
+          "conclusion": "A least stabilization length exists for each positive exponent and is strictly smaller than the least stabilization length at the next exponent.",
+          "correspondence": "Finite indexing represents exact length, universal membership represents the intersection and the least element predicate includes attainment. The final strict inequality compares successive exponents.",
+          "definitions": "Sections one and ten identify positive exception offsets, their eventually constant set and the least positive length for which the residual set is empty.",
+          "hypotheses": "Exponents, lengths, offsets and bases are positive integers. Representations use exactly the specified number of bases, with repetition allowed.",
+          "reviewer": "site-review-Kta2a43sl1CnJpGhq8B_w07qd0B8hN1STpBfsEhh0NU",
+          "scope": "This review covers the general strict increase conjecture on page thirteen. Question ten dot nineteen on that page asks for an explicit formula or an asymptotic.",
+          "source_statement": "Conjecture ten dot eighteen in section ten, subsection four of the fixed preprint states strict increase of the first stabilization lengths, with the sequence indexed from exponent one."
+        },
+        "dependencies": "The Lean target imports Mathlib. Source section one credits Zenkin for fixed length finiteness, and section ten, subsection two records the descending chain of shifted exception sets.",
+        "domains": "All arithmetic is over natural numbers and positivity restricts the exponents, lengths, exception offsets and bases. Every positive integer above a given length has a unique positive offset from it.",
+        "evidence": {
+          "audit_sha256": "e3a54aeed6e0c1065afa30f5d22b3f086f262f408dd1ccaa9a3c04c36655df41",
+          "owner_pull_request": 1,
+          "proposal_sha256": "49030e26a9539a2daaff2dbea3347a8247cf6bc5fab0003f62605efa4972a763"
+        },
+        "nonvacuity": "A power of one pads any representation to the next length. Zenkin’s fixed length finiteness theorem yields a finite stage for exponents at least two, and a descending chain of subsets of that finite set stabilizes. A least positive index then exists.",
+        "preparer": "site-publication-fa3eeb7fa7b1b2e690cab48f74cdf649fa3b256c",
+        "reviewer": "site-review-Kta2a43sl1CnJpGhq8B_w07qd0B8hN1STpBfsEhh0NU",
+        "source_sha256": "9983c7158dd00bedb2bfa814edd212bfaf407764e9432c8dd04af0b0a76fbc0f",
+        "target_digest": "3533359d9abac762247d521898ae47cd1a08501b5589e01989197b7f8a545801"
+      },
       "source": {
         "authors": [
           "Brennan Benfield",
@@ -35,7 +59,7 @@
         "revision": "fa3eeb7fa7b1b2e690cab48f74cdf649fa3b256c",
         "sha256": "9983c7158dd00bedb2bfa814edd212bfaf407764e9432c8dd04af0b0a76fbc0f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3533359d9abac762247d521898ae47cd1a08501b5589e01989197b7f8a545801"
     }
   }

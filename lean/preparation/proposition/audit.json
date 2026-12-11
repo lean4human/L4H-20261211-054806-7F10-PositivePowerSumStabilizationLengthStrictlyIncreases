@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An integer smaller than the length never enters the positive shifted domain. The integer equal to the length is represented by all ones.",
+      "clause": "exception-offsets",
+      "conclusion": "The Lean predicate puts a positive offset in the exception set exactly when the corresponding integer has no such exact length representation.",
+      "definitions": "A function on the finite index type supplies one positive base per summand. The unweighted sum over all indices has each base raised to the exponent.",
+      "dependencies": "The exact length definition comes from section one of the preprint. Mathlib provides the finite index type and the finite sum used in the target.",
+      "hypotheses": "The sum uses positive bases and represents the original integer as the given length plus a strictly positive offset. The quantified bases may repeat.",
+      "nonvacuity": "At exponent one and length one, the positive base given by one plus the offset realizes every positive offset.",
+      "quantifiers": "At each positive exponent and positive length, membership tests the absence of every possible tuple of that exact length.",
+      "scope_and_credit": "This clause records the paper’s positive shifted exceptions underlying the residual sets. It is the common setup for Benfield and Lippard’s generalized Waring questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier over lengths includes one and excludes zero. With exponent one the set is empty because the length one exception set is empty.",
+      "clause": "stable-offsets",
+      "conclusion": "The Lean definition expresses persistence across all positive lengths, which is exactly membership in the eventual exception set.",
+      "definitions": "The stable offsets form the intersection of the positive length exception sets. By the descending chain, their eventual constant set equals this intersection.",
+      "dependencies": "Use Zenkin’s theorem one dot one on page two and the shifted inclusion in theorem ten dot nine on page eleven. The exponent one case follows from one summand.",
+      "hypotheses": "Adding a power of one preserves an offset and advances the length by one. At each exponent of at least two, the cited finiteness theorem provides a finite stage.",
+      "nonvacuity": "Once a member of the descending chain is finite, only finitely many elements can ever disappear, so there is an eventual constant stage.",
+      "quantifiers": "For a fixed positive exponent, the Lean predicate requires membership at every strictly positive length.",
+      "scope_and_credit": "Section ten, subsection two defines the stability set through eventual constancy. Zenkin receives credit for the finiteness input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one can be the minimum and is the minimum at exponent one. The declared function on natural numbers has no obligations at exponent zero.",
+      "clause": "least-stabilization-length",
+      "conclusion": "Leastness requires both that the length achieves stabilization and that it is at most every positive length that achieves it.",
+      "definitions": "The residual set is the positive shifted exception set with the stable set removed. The stable set is contained in every shifted exception set, so emptiness of the residual set is equivalent to equality.",
+      "dependencies": "The definition is in section one and section ten, subsection four, with stable exceptions defined in subsection two. Leastness is stated with the Mathlib order predicate.",
+      "hypotheses": "A candidate index may be any positive length. Its shifted exception set must already equal the intersection over all positive lengths.",
+      "nonvacuity": "Eventual constancy provides a positive length in the set of candidates. The well ordering of natural numbers gives a least such length.",
+      "quantifiers": "For each positive exponent, leastness compares the proposed length with every positive length whose exception set equals the stable set.",
+      "scope_and_credit": "Page thirteen credits Zenkin with defining the first stabilization length sequence. This clause fixes the sequence used by the authors in their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison from exponent one to exponent two is included, and there is no maximum exponent in the target.",
+      "clause": "strict-increase",
+      "conclusion": "The current exponent’s least length is strictly smaller than the next exponent’s least length. Transitivity gives strict increase throughout the sequence.",
+      "definitions": "Both sides are values of the same function constrained by leastness at each positive exponent. The order compares numbers of summands.",
+      "dependencies": "Page thirteen gives the strict growth assertion. The preceding source definitions identify the function and the target uses the strict natural number order.",
+      "hypotheses": "Each compared exponent is positive and each comparison uses its least positive stabilization length as specified in the first conjunct.",
+      "nonvacuity": "The least lengths exist by the stabilization and well ordering argument. The inequality imposes a substantive condition on those lengths.",
+      "quantifiers": "The comparison is universally quantified over all positive integer exponents. The second length uses the immediately following exponent.",
+      "scope_and_credit": "Brennan Benfield and Oliver Lippard state this as conjecture ten dot eighteen. Their separate conjecture ten dot five concerns cardinalities of stable exception sets.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "49030e26a9539a2daaff2dbea3347a8247cf6bc5fab0003f62605efa4972a763",
+  "repository": "lean4human/L4H-20261211-054806-7F10-PositivePowerSumStabilizationLengthStrictlyIncreases",
+  "reviewer_operation": "site-review-Kta2a43sl1CnJpGhq8B_w07qd0B8hN1STpBfsEhh0NU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen proposition covers the exact positive power sum, the eventual exception offsets, the minimum positive length and the strict comparison at every pair of successive positive exponents. The first stabilization lengths use the definition given in sections one and ten. The proof obligations include attainment of the minimum at each exponent. The conjecture on page thirteen relies on the definition and the strict comparison, and its samples do not enter the assertion.",
+  "source_digest": "9983c7158dd00bedb2bfa814edd212bfaf407764e9432c8dd04af0b0a76fbc0f",
+  "target_id": "proposition"
+}
